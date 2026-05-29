@@ -1806,6 +1806,138 @@ footer::before {
     width: auto !important;
     transform: none !important;
 }
+
+/* ==========================================================
+   VISUAL LIMPO: IMAGEM RETANGULAR SEM A BOLINHA AZUL
+   ========================================================== */
+
+/* 1. Remove a bolinha azul e centraliza o espaço da imagem no topo */
+.services .service-item .icon {
+    background-color: transparent !important; /* Apaga a cor azul */
+    border-radius: 0 !important; /* Tira o formato redondo */
+    width: 100% !important; /* Ocupa a largura total do card */
+    height: auto !important;
+    position: absolute !important;
+    top: -60px !important; /* Puxa a imagem pra cima do card */
+    right: 0 !important;
+    left: 0 !important; /* right 0 e left 0 garantem a centralização absoluta */
+    display: flex !important;
+    justify-content: center !important; 
+}
+
+/* 2. Ajusta a sua imagem 300x160 para ficar perfeita solta no card */
+.services .service-item .icon img {
+    max-width: 220px !important; /* Define uma largura excelente para a imagem retangular */
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important; 
+    margin-top: 0 !important;
+    border-radius: 10px; /* Dá uma leve arredondada nas quinas do print pra ficar suave */
+    box-shadow: 0px 10px 20px rgba(0,0,0,0.08); /* Adiciona uma sombrinha elegante na imagem */
+}
+
+/* 3. Conserta o card (O template empurrava ele pra esquerda por causa da bolinha) */
+.services .service-item .main-content {
+    margin-right: 0 !important; /* Remove o buraco que ficava na direita */
+    padding-top: 100px !important; /* Dá espaço pro texto não bater na imagem */
+    text-align: center !important; /* Centraliza o texto para combinar com a imagem no meio */
+}
+
+/* 4. Ajuste da animação de passar o mouse */
+.services .service-item:hover .icon img {
+    margin-top: 0 !important;
+    transform: translateY(-8px);
+}
+
+/* ==========================================================
+   CARDS DOS PILARES COM ALTURA EXATAMENTE IGUAL
+   ========================================================== */
+/* Transforma o card inteiro numa caixa flexível */
+.services .service-item {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important; /* Garante que ocupe todo o espaço da coluna */
+}
+
+/* Força a caixa azul clara a esticar o fundo até alinhar com a maior */
+.services .service-item .main-content {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-grow: 1 !important; /* Estica o fundo azul claro preenchendo o vazio */
+    justify-content: flex-start !important; 
+}
+
+
+/* ==========================================================
+   MENU NA ESQUERDA E BOTÕES NA DIREITA
+   ========================================================== */
+/* 1. Alinha o menu à esquerda e dá um espaço da logo */
+.header-area .main-nav ul.nav {
+    display: flex !important;
+    justify-content: flex-start !important; 
+    margin-left: 40px !important; 
+}
+
+/* 2. A Mágica: Empurra o primeiro botão para a extrema direita no PC */
+@media (min-width: 993px) {
+    .btn-push-right {
+        margin-left: auto !important; 
+    }
+}
+
+/* 3. Centraliza verticalmente os botões na barra */
+.header-area .main-nav .nav li.btn-nav {
+    display: flex;
+    align-items: center;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+/* 4. Estilo base da fonte e caixa dos botões */
+.header-area .main-nav .nav li.btn-nav a {
+    height: 40px !important;
+    line-height: 40px !important;
+    padding: 0 24px !important;
+    border-radius: 20px !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+/* 5. Botão Secundário: Fazer Login (Transparente com Borda) */
+.header-area .main-nav .nav li.btn-nav a.btn-login {
+    background-color: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    color: #fff !important;
+}
+.header-area .main-nav .nav li.btn-nav a.btn-login:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-color: #fff !important;
+}
+
+/* 6. Botão Principal: Acessar Sistema (Preenchido com azul claro do tema) */
+.header-area .main-nav .nav li.btn-nav a.btn-acessar {
+    background-color: #29b5e8 !important; 
+    color: #fff !important;
+    border: none !important;
+}
+.header-area .main-nav .nav li.btn-nav a.btn-acessar:hover {
+    background-color: #fff !important;
+    color: #203a70 !important;
+}
+
+/* 7. Ajuste para o Menu Mobile não quebrar */
+@media (max-width: 992px) {
+    .header-area .main-nav ul.nav {
+        margin-left: 0 !important;
+    }
+    .header-area .main-nav .nav li.btn-nav {
+        justify-content: center; /* Centraliza botões no celular */
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+}
 /* 
 ---------------------------------------------
 Responsive Style
@@ -2057,4 +2189,84 @@ body {
     border-bottom: none;
     text-align: center !important;
   }
+}
+
+/* ==========================================================
+   CORREÇÃO DEFINITIVA DO DEGRAU NO MENU FIXO (FUNDO AZUL)
+   ========================================================== */
+@media (min-width: 993px) {
+    /* 1. Anula os 20px do template original que causavam o desalinhamento */
+    .background-header .main-nav .nav {
+        margin-top: 0 !important;
+        height: 80px !important; /* Trava na mesma altura da barra */
+        align-items: center !important; /* Centraliza a lista inteira */
+    }
+
+    /* 2. Garante que a barra toda alinhe seus filhos (Logo + Menu) pelo centro */
+    .header-area .main-nav,
+    .background-header .main-nav {
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    /* 3. Remove as alturas fixas e gigantes dos links no template original */
+    .header-area .main-nav .nav li,
+    .background-header .main-nav .nav li {
+        height: auto !important;
+        line-height: normal !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    /* 4. Ajusta o "fundo" do link quando passa o mouse, deixando mais elegante */
+    .header-area .main-nav .nav li a,
+    .background-header .main-nav .nav li a {
+        height: auto !important;
+        line-height: normal !important;
+        padding: 8px 20px !important;
+    }
+
+    /* 5. Protege as proporções e o design redondo dos botões */
+    .header-area .main-nav .nav li.btn-nav a {
+        height: 40px !important;
+        line-height: 40px !important;
+        padding: 0 24px !important;
+    }
+}
+
+/* ==========================================================
+   HOVER DO BOTÃO "CONHEÇA A SOLUÇÃO" (BANNER)
+   ========================================================== */
+.main-banner .item .buttons .main-button a {
+    transition: all 0.3s ease !important; /* Garante que a troca de cor seja suave */
+}
+
+.main-banner .item .buttons .main-button a:hover {
+    background-color: #29b5e8 !important; /* Fica azul no hover */
+    color: #fff !important; /* O texto fica branco */
+    transform: translateY(-3px); /* Dá um leve pulinho charmoso para cima */
+    box-shadow: 0px 5px 15px rgba(41, 181, 232, 0.4); /* Cria uma sombra azul brilhante */
+}
+
+/* ==========================================================
+   CENTRALIZAÇÃO DO CARROSSEL (BANNER PRINCIPAL)
+   ========================================================== */
+
+/* 1. Remove o empurrão invisível para a direita e centraliza o texto geral */
+.main-banner .item {
+    margin-left: 0 !important; 
+    text-align: center !important; 
+}
+
+/* 2. Como os textos não ocupam 100% da tela, o "margin: 0 auto" força eles pro meio */
+.main-banner .item h2,
+.main-banner .item p {
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* 3. Centraliza a div que guarda o botão */
+.main-banner .item .buttons {
+    justify-content: center !important;
+    margin-top: 40px !important; /* Ajusta o respiro acima do botão */
 }
