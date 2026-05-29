@@ -37,7 +37,8 @@
 	if (elem) {
 		const rdn_events_list = new Isotope(elem, {
 			itemSelector: '.event_outer',
-			layoutMode: 'masonry'
+			layoutMode: 'masonry',
+			filter: '.escolas'
 		});
 		if (filtersElem) {
 			filtersElem.addEventListener('click', function(event) {
@@ -60,7 +61,8 @@
 		center: true,
       items:1,
       loop:true,
-      nav: true,
+      nav: false,
+	  autoplay: true,
 	  navText: ['<i class="fa fa-angle-left" aria-hidden="true"></i>','<i class="fa fa-angle-right" aria-hidden="true"></i>'],
       margin:30,
       responsive:{

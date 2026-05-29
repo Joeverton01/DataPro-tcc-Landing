@@ -1706,6 +1706,106 @@ footer::before {
   z-index: 2;
 }
 
+/* Padroniza o tamanho das imagens dos cards de serviços */
+.events_item .thumb img {
+    width: 100%;
+    height: 220px; /* Você pode aumentar ou diminuir essa altura se quiser */
+    object-fit: cover; /* Faz a imagem preencher o espaço sem achatar ou esticar */
+}
+
+.corte-topo {
+    object-position: top !important;
+}
+
+.corte-baixo {
+    object-position: bottom !important;
+}
+
+
+/* ==========================================================
+   CORREÇÃO DEFINITIVA DAS FOTOS DA EQUIPE (TAMANHO 180px)
+   ========================================================== */
+.team-member img {
+    width: 180px !important;
+    height: 180px !important;
+    max-width: 180px !important;
+    object-fit: cover !important; 
+    border-radius: 50% !important; 
+    
+    position: absolute !important;
+    /* A metade de 180 é 90. Isso deixa a foto exatos 50% pra fora do card */
+    top: -90px !important; 
+    left: 50% !important;
+    transform: translateX(-50%) !important; 
+}
+
+/* Ajusta o pulo da foto ao passar o mouse (sobe 10px) */
+.team-member:hover img {
+    top: -100px !important; 
+}
+
+/* Como a foto tem 90px pra dentro do card, damos 110px de espaço pro texto não grudar nela */
+.team-member .main-content {
+    padding-top: 110px !important;
+}
+
+/* ==========================================================
+   ALINHAMENTO DA LOGO NO MENU (HEADER)
+   ========================================================== */
+/* Trava a logo no centro vertical e anula margens antigas */
+.header-area .main-nav .logo {
+    display: flex !important;
+    align-items: center !important;
+    margin-top: 0 !important; 
+    height: 100%; /* Acompanha a altura do menu */
+}
+
+/* Estilo da sua imagem */
+.logo-img {
+    max-height: 45px; 
+    width: auto; 
+    margin-right: 20px; 
+    padding-right: 20px; 
+    border-right: 1px solid rgba(255, 255, 255, 0.3); 
+    border-radius: 5px;
+}
+
+/* ==========================================================
+   ALINHAMENTO INTEGRADO DA LOGO (ESTÁTICO + ROLAGEM)
+   ========================================================== */
+
+/* 1. Estado Inicial: Menu Transparente */
+.header-area .main-nav .logo {
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 40px !important; /* Combina com a altura da linha do menu original (li) */
+    margin-top: 0 !important;
+}
+
+.header-area .main-nav .logo img {
+    height: 38px !important; /* Altura sutilmente ajustada para casar com o texto */
+    width: auto !important;
+    display: block !important;
+    filter: brightness(0) invert(1) !important;
+    margin-right: 20px !important;
+    padding-right: 20px !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.3) !important;
+    transform: none !important; /* Remove o empurrão fixo */
+}
+
+/* 2. Estado de Rolagem: Quando a barra fica Azul Escura */
+.background-header .main-nav .logo {
+    margin-top: 0 !important;
+    height: 80px !important; /* Altura exata travada na linha 257 do seu CSS original */
+    display: flex !important;
+    align-items: center !important;
+}
+
+.background-header .main-nav .logo img {
+    height: 38px !important; /* Mantém a proporção exata da imagem */
+    width: auto !important;
+    transform: none !important;
+}
 /* 
 ---------------------------------------------
 Responsive Style
