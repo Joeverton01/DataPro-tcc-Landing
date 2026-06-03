@@ -1,0 +1,42 @@
+/* Paleta oficial do DataPro (extraida do Plano de Projeto) */
+:root {
+  --azul-escuro: #0a2540;
+  --azul-medio: #2f80ed;
+  --ciano: #2d9cdb;
+  --laranja: #f2994a;
+
+  --cinza-fundo: #f4f7fb;
+  --cinza-borda: #e2e8f0;
+  --cinza-texto: #5b6b7f;
+  --branco: #ffffff;
+
+  --sombra: 0 10px 30px rgba(10, 37, 64, 0.12);
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--cinza-fundo);
+  color: var(--azul-escuro);
+}
+
+a {
+  color: var(--azul-medio);
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
