@@ -1,0 +1,13 @@
+# Normaliza finais de linha automaticamente no repositório
+* text=auto eol=lf
+
+# Tratar binários como tal (evita corromper imagens/fontes da landing)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.svg binary
+*.ttf binary
+*.woff2 binary
