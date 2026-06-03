@@ -1750,61 +1750,156 @@ footer::before {
 }
 
 /* ==========================================================
-   ALINHAMENTO DA LOGO NO MENU (HEADER)
+   1. ESTILO DA IMAGEM DA LOGO (Branca em todos os estados)
    ========================================================== */
-/* Trava a logo no centro vertical e anula margens antigas */
-.header-area .main-nav .logo {
-    display: flex !important;
-    align-items: center !important;
-    margin-top: 0 !important; 
-    height: 100%; /* Acompanha a altura do menu */
-}
-
-/* Estilo da sua imagem */
-.logo-img {
-    max-height: 45px; 
-    width: auto; 
-    margin-right: 20px; 
-    padding-right: 20px; 
-    border-right: 1px solid rgba(255, 255, 255, 0.3); 
-    border-radius: 5px;
-}
-
-/* ==========================================================
-   ALINHAMENTO INTEGRADO DA LOGO (ESTÁTICO + ROLAGEM)
-   ========================================================== */
-
-/* 1. Estado Inicial: Menu Transparente */
-.header-area .main-nav .logo {
-    display: inline-flex !important;
-    align-items: center !important;
-    height: 40px !important; /* Combina com a altura da linha do menu original (li) */
-    margin-top: 0 !important;
-}
-
-.header-area .main-nav .logo img {
-    height: 38px !important; /* Altura sutilmente ajustada para casar com o texto */
+.header-area .main-nav .logo img,
+.background-header .main-nav .logo img {
+    height: 38px !important;
     width: auto !important;
     display: block !important;
-    filter: brightness(0) invert(1) !important;
+    filter: brightness(0) invert(1) !important; /* Força a cor branca SEMPRE */
     margin-right: 20px !important;
     padding-right: 20px !important;
     border-right: 1px solid rgba(255, 255, 255, 0.3) !important;
-    transform: none !important; /* Remove o empurrão fixo */
 }
 
-/* 2. Estado de Rolagem: Quando a barra fica Azul Escura */
-.background-header .main-nav .logo {
-    margin-top: 0 !important;
-    height: 80px !important; /* Altura exata travada na linha 257 do seu CSS original */
-    display: flex !important;
-    align-items: center !important;
+/* ==========================================================
+   2. BLINDAGEM DO MENU E LOGO (APENAS PARA COMPUTADOR)
+   ========================================================== */
+@media (min-width: 993px) {
+    /* Trava a logo no centro vertical */
+    .header-area .main-nav .logo,
+    .background-header .main-nav .logo {
+        display: flex !important;
+        align-items: center !important;
+        margin-top: 0 !important; 
+        height: 80px !important;
+    }
+
+    /* Alinha o menu à esquerda e os botões à direita */
+    .header-area .main-nav ul.nav {
+        display: flex !important;
+        justify-content: flex-start !important; 
+        margin-left: 40px !important; 
+    }
+
+    .btn-push-right {
+        margin-left: auto !important; 
+    }
+
+    /* Centraliza os botões na barra */
+    .header-area .main-nav .nav li.btn-nav {
+        display: flex;
+        align-items: center;
+        padding-left: 5px;
+        padding-right: 5px;
+    }
 }
 
-.background-header .main-nav .logo img {
-    height: 38px !important; /* Mantém a proporção exata da imagem */
-    width: auto !important;
-    transform: none !important;
+/* ==========================================================
+   3. ESTILOS DOS BOTÕES DE ACESSO
+   ========================================================== */
+.header-area .main-nav .nav li.btn-nav a {
+    height: 40px !important;
+    line-height: 40px !important;
+    padding: 0 24px !important;
+    border-radius: 20px !important;
+    font-weight: 500 !important;
+    font-size: 14px !important;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.header-area .main-nav .nav li.btn-nav a.btn-login {
+    background-color: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.6) !important;
+    color: #fff !important;
+}
+.header-area .main-nav .nav li.btn-nav a.btn-login:hover {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-color: #fff !important;
+}
+
+.header-area .main-nav .nav li.btn-nav a.btn-acessar {
+    background-color: #29b5e8 !important; 
+    color: #fff !important;
+    border: none !important;
+}
+.header-area .main-nav .nav li.btn-nav a.btn-acessar:hover {
+    background-color: #fff !important;
+    color: #203a70 !important;
+}
+/* ==========================================================
+   4. ORGANIZAÇÃO PREMIUM DO MENU RESPONSIVO (CELULAR)
+   ========================================================== */
+@media (max-width: 992px) {
+    /* Desgruda a Logo do teto e tira a linha divisória (fica mais limpo) */
+    .header-area .main-nav .logo,
+    .background-header .main-nav .logo {
+        margin-top: 20px !important;
+        display: inline-block !important;
+    }
+    .header-area .main-nav .logo img,
+    .background-header .main-nav .logo img {
+        border-right: none !important; 
+    }
+    
+    /* A caixa do dropdown (menu aberto) com aspecto de "Card" moderno */
+    .header-area .main-nav .nav,
+    .background-header .main-nav .nav {
+        background-color: #ffffff !important; /* Fundo branco e limpo */
+        border-radius: 15px !important;
+        padding: 15px 20px 25px 20px !important;
+        box-shadow: 0px 10px 25px rgba(0,0,0,0.15) !important;
+        margin-top: 80px !important;
+    }
+
+    /* Limpa a sujeira do template antigo nos itens da lista */
+    .header-area .main-nav .nav li,
+    .background-header .main-nav .nav li {
+        background: transparent !important;
+        border-top: none !important;
+        border-bottom: 1px solid #f0f0f0 !important; /* Linha sutil separando os links */
+        height: auto !important;
+    }
+
+    /* Estilo dos links dentro do menu mobile */
+    .header-area .main-nav .nav li a,
+    .background-header .main-nav .nav li a {
+        color: #203a70 !important; /* Texto escuro para dar contraste com o fundo branco */
+        font-weight: 500 !important;
+        height: 45px !important;
+        line-height: 45px !important;
+        border-radius: 10px !important;
+    }
+    .header-area .main-nav .nav li a:hover,
+    .header-area .main-nav .nav li a.active {
+        background-color: #ebf5fb !important;
+        color: #29b5e8 !important;
+    }
+
+    /* Organização dos Botões de Acesso (Largura Total no Celular) */
+    .header-area .main-nav .nav li.btn-nav,
+    .background-header .main-nav .nav li.btn-nav {
+        border-bottom: none !important;
+        padding: 0 !important;
+        margin-top: 15px !important;
+    }
+    
+    .header-area .main-nav .nav li.btn-nav a {
+        width: 100% !important; /* O botão ocupa a tela toda de ponta a ponta */
+        text-align: center !important;
+    }
+
+    /* O botão "Fazer Login" antes era branco vazado. Como o fundo do menu agora é branco, ele precisa ser escuro */
+    .header-area .main-nav .nav li.btn-nav a.btn-login {
+        border: 1px solid #203a70 !important;
+        color: #203a70 !important;
+    }
+    .header-area .main-nav .nav li.btn-nav a.btn-login:hover {
+        background-color: #203a70 !important;
+        color: #fff !important;
+    }
 }
 
 /* ==========================================================
@@ -1867,77 +1962,29 @@ footer::before {
     justify-content: flex-start !important; 
 }
 
-
 /* ==========================================================
-   MENU NA ESQUERDA E BOTÕES NA DIREITA
+   5. CORREÇÃO DA SOBREPOSIÇÃO DAS FOTOS DA EQUIPE NO CELULAR
    ========================================================== */
-/* 1. Alinha o menu à esquerda e dá um espaço da logo */
-.header-area .main-nav ul.nav {
-    display: flex !important;
-    justify-content: flex-start !important; 
-    margin-left: 40px !important; 
-}
-
-/* 2. A Mágica: Empurra o primeiro botão para a extrema direita no PC */
-@media (min-width: 993px) {
-    .btn-push-right {
-        margin-left: auto !important; 
-    }
-}
-
-/* 3. Centraliza verticalmente os botões na barra */
-.header-area .main-nav .nav li.btn-nav {
-    display: flex;
-    align-items: center;
-    padding-left: 5px;
-    padding-right: 5px;
-}
-
-/* 4. Estilo base da fonte e caixa dos botões */
-.header-area .main-nav .nav li.btn-nav a {
-    height: 40px !important;
-    line-height: 40px !important;
-    padding: 0 24px !important;
-    border-radius: 20px !important;
-    font-weight: 500 !important;
-    font-size: 14px !important;
-    letter-spacing: 0.5px;
-    transition: all 0.3s ease;
-}
-
-/* 5. Botão Secundário: Fazer Login (Transparente com Borda) */
-.header-area .main-nav .nav li.btn-nav a.btn-login {
-    background-color: transparent !important;
-    border: 1px solid rgba(255, 255, 255, 0.6) !important;
-    color: #fff !important;
-}
-.header-area .main-nav .nav li.btn-nav a.btn-login:hover {
-    background-color: rgba(255, 255, 255, 0.1) !important;
-    border-color: #fff !important;
-}
-
-/* 6. Botão Principal: Acessar Sistema (Preenchido com azul claro do tema) */
-.header-area .main-nav .nav li.btn-nav a.btn-acessar {
-    background-color: #29b5e8 !important; 
-    color: #fff !important;
-    border: none !important;
-}
-.header-area .main-nav .nav li.btn-nav a.btn-acessar:hover {
-    background-color: #fff !important;
-    color: #203a70 !important;
-}
-
-/* 7. Ajuste para o Menu Mobile não quebrar */
 @media (max-width: 992px) {
-    .header-area .main-nav ul.nav {
-        margin-left: 0 !important;
+    /* Adiciona espaço no TOPO de cada card para a foto caber sem bater no card de cima */
+    .team .col-md-6, 
+    .team .col-lg-4 {
+        margin-top: 110px !important;
+        margin-bottom: 0 !important; 
     }
-    .header-area .main-nav .nav li.btn-nav {
-        justify-content: center; /* Centraliza botões no celular */
-        margin-top: 10px;
-        margin-bottom: 10px;
+
+    /* Remove o distanciamento gigante entre as antigas "linhas" que causava buracos no mobile */
+    .team .row + .row {
+        margin-top: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    /* Reduz a margem inferior do card que vinha enorme no template antigo */
+    .team-member {
+        margin-bottom: 20px !important; 
     }
 }
+
 /* 
 ---------------------------------------------
 Responsive Style
