@@ -73,6 +73,8 @@ export default function Landing() {
   useEffect(() => {
     let cancelled = false;
 
+    document.body.classList.add('landing-page');
+
     // 1) injeta o CSS do template
     const links = STYLES.map((href) => {
       const link = document.createElement('link');
@@ -120,6 +122,11 @@ export default function Landing() {
     // 5) cleanup ao sair da rota
     return () => {
       cancelled = true;
+      if (window.jQuery) {
+        window.jQuery(document).off('.landingNav');
+        window.jQuery(window).off('.landingScroll');
+      }
+      document.body.classList.remove('landing-page');
       btnLogin?.removeEventListener('click', onCtaClick);
       btnAcessar?.removeEventListener('click', onAcessarClick);
       links.forEach((l) => l.remove());

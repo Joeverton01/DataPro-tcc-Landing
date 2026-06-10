@@ -1,220 +1,209 @@
 (function ($) {
-	
-	"use strict";
 
-	// Page loading animation
-	$(window).on('load', function() {
+    "use strict";
 
+    // =========================================================================
+    // CONFIGURAÇÃO CENTRAL
+    // Único lugar para ajustar a altura do cabeçalho fixo.
+    // =========================================================================
+    var HEADER_H = 80;
+
+    // Com height:100% no #root (theme.css do React), o scroll real fica no body
+    // enquanto window.pageYOffset permanece 0. offset().top quebra nesse cenário;
+    // usamos getBoundingClientRect + getScrollTop() em todo o fluxo de navegação.
+    function getScrollTop() {
+        var el = document.scrollingElement || document.documentElement;
+        return el ? el.scrollTop : 0;
+    }
+
+    function getElementTop(el) {
+        return el.getBoundingClientRect().top + getScrollTop();
+    }
+
+    function scrollToSection(el) {
+        animating = true;
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(function () { animating = false; }, 700);
+    }
+
+    // =========================================================================
+    // MAPA DE SEÇÕES
+    //
+    // Este mapa resolve o bug principal: o ID #propostas fica DENTRO da div
+    // .services (não é uma seção raiz), então o rastreador de scroll não pode
+    // usar offset().top dele para calcular visibilidade — geraria detecção dupla
+    // com #servicos e corromperia o highlight do menu.
+    //
+    // Estrutura de cada entrada:
+    //   menuHref    → o href do link no menu (para marcar .active)
+    //   trackTarget → o seletor da seção PAI que ocupa o espaço na tela
+    //                 (usada APENAS pelo rastreador, não pelo scroll suave)
+    //
+    // O scroll suave sempre anima para o menuHref original — o usuário
+    // chega exatamente onde clicou.
+    // =========================================================================
+    var SECTIONS = [
+        { menuHref: '#inicio',    trackTarget: '#inicio'    },
+        { menuHref: '#propostas', trackTarget: '.services'  }, // <-- âncora filha, rastreia a seção pai
+        { menuHref: '#servicos',  trackTarget: '#servicos'  },
+        { menuHref: '#equipe',    trackTarget: '#equipe'    },
+        { menuHref: '#contatos',  trackTarget: '#contatos'  },
+        { menuHref: '#faq',       trackTarget: '#faq'       }
+    ];
+
+    // =========================================================================
+    // 1. PRÉ-CARREGADOR
+    // =========================================================================
+    $(window).on('load', function () {
         $('#js-preloader').addClass('loaded');
-
+        $("#preloader").animate({ opacity: 0 }, 600, function () {
+            setTimeout(function () {
+                $("#preloader").css("visibility", "hidden").fadeOut();
+            }, 300);
+        });
     });
 
+    // =========================================================================
+    // 2. ISOTOPE — inicializa SÓ após todas as imagens estarem prontas
+    // =========================================================================
+    $(window).on('load', function () {
+        var $box = $('.event_box');
+        var $filter = $('.event_filter');
 
-	$(window).scroll(function() {
-	  var scroll = $(window).scrollTop();
-	  var box = $('.header-text').height();
-	  var header = $('header').height();
+        if (!$box.length) { return; }
 
-	  if (scroll >= box - header) {
-	    $("header").addClass("background-header");
-	  } else {
-	    $("header").removeClass("background-header");
-	  }
-	})
-
-	var width = $(window).width();
-		$(window).resize(function() {
-		if (width > 767 && $(window).width() < 767) {
-			location.reload();
-		}
-		else if (width < 767 && $(window).width() > 767) {
-			location.reload();
-		}
-	})
-
-	const elem = document.querySelector('.event_box');
-	const filtersElem = document.querySelector('.event_filter');
-	if (elem) {
-		const rdn_events_list = new Isotope(elem, {
-			itemSelector: '.event_outer',
-			layoutMode: 'masonry',
-			filter: '.escolas'
-		});
-		if (filtersElem) {
-			filtersElem.addEventListener('click', function(event) {
-				if (!matchesSelector(event.target, 'a')) {
-					return;
-				}
-				const filterValue = event.target.getAttribute('data-filter');
-				rdn_events_list.arrange({
-					filter: filterValue
-				});
-				filtersElem.querySelector('.is_active').classList.remove('is_active');
-				event.target.classList.add('is_active');
-				event.preventDefault();
-			});
-		}
-	}
-
-
-	$('.owl-banner').owlCarousel({
-		center: true,
-      items:1,
-      loop:true,
-      nav: false,
-	  autoplay: true,
-	  navText: ['<i class="fa fa-angle-left" aria-hidden="true"></i>','<i class="fa fa-angle-right" aria-hidden="true"></i>'],
-      margin:30,
-      responsive:{
-        992:{
-            items:1
-        },
-		1200:{
-			items:1
-		}
-      }
-	});
-
-	$('.owl-testimonials').owlCarousel({
-	  center: true,
-      items:1,
-      loop:true,
-      nav: true,
-	  navText: ['<i class="fa fa-angle-left" aria-hidden="true"></i>','<i class="fa fa-angle-right" aria-hidden="true"></i>'],
-      margin:30,
-      responsive:{
-        992:{
-            items:1
-        },
-		1200:{
-			items:1
-		}
-      }
-	});
-
-
-	// Menu Dropdown Toggle
-	if($('.menu-trigger').length){
-		$(".menu-trigger").on('click', function() {	
-			$(this).toggleClass('active');
-			$('.header-area .nav').slideToggle(200);
-		});
-	}
-
-
-	// Menu elevator animation
-	$('.scroll-to-section a[href*=\\#]:not([href=\\#])').on('click', function() {
-		if (location.pathname.replace(/^\//,'') == this.pathname.replace(/^\//,'') && location.hostname == this.hostname) {
-			var target = $(this.hash);
-			target = target.length ? target : $('[name=' + this.hash.slice(1) +']');
-			if (target.length) {
-				var width = $(window).width();
-				if(width < 767) {
-					$('.menu-trigger').removeClass('active');
-					$('.header-area .nav').slideUp(200);	
-				}				
-				$('html,body').animate({
-					scrollTop: (target.offset().top) - 80
-				}, 700);
-				return false;
-			}
-		}
-	});
-
-	$(document).ready(function () {
-	    $(document).on("scroll", onScroll);
-	    
-	    //smoothscroll
-	    $('.scroll-to-section a[href^="#"]').on('click', function (e) {
-	        e.preventDefault();
-	        $(document).off("scroll");
-	        
-	        $('.scroll-to-section a').each(function () {
-	            $(this).removeClass('active');
-	        })
-	        $(this).addClass('active');
-	      
-	        var target = this.hash,
-	        menu = target;
-	       	var target = $(this.hash);
-	        $('html, body').stop().animate({
-	            scrollTop: (target.offset().top) - 79
-	        }, 500, 'swing', function () {
-	            window.location.hash = target;
-	            $(document).on("scroll", onScroll);
-	        });
-	    });
-	});
-
-	function onScroll(event){
-	    var scrollPos = $(document).scrollTop();
-	    $('.nav a').each(function () {
-	        var currLink = $(this);
-	        var refElement = $(currLink.attr("href"));
-	        if (refElement.position().top <= scrollPos && refElement.position().top + refElement.height() > scrollPos) {
-	            $('.nav ul li a').removeClass("active");
-	            currLink.addClass("active");
-	        }
-	        else{
-	            currLink.removeClass("active");
-	        }
-	    });
-	}
-
-
-	// Page loading animation
-	$(window).on('load', function() {
-		if($('.cover').length){
-			$('.cover').parallax({
-				imageSrc: $('.cover').data('image'),
-				zIndex: '1'
-			});
-		}
-
-		$("#preloader").animate({
-			'opacity': '0'
-		}, 600, function(){
-			setTimeout(function(){
-				$("#preloader").css("visibility", "hidden").fadeOut();
-			}, 300);
-		});
-	});
-
-	const dropdownOpener = $('.main-nav ul.nav .has-sub > a');
-
-    // Open/Close Submenus
-    if (dropdownOpener.length) {
-        dropdownOpener.each(function () {
-            var _this = $(this);
-
-            _this.on('tap click', function (e) {
-                var thisItemParent = _this.parent('li'),
-                    thisItemParentSiblingsWithDrop = thisItemParent.siblings('.has-sub');
-
-                if (thisItemParent.hasClass('has-sub')) {
-                    var submenu = thisItemParent.find('> ul.sub-menu');
-
-                    if (submenu.is(':visible')) {
-                        submenu.slideUp(450, 'easeInOutQuad');
-                        thisItemParent.removeClass('is-open-sub');
-                    } else {
-                        thisItemParent.addClass('is-open-sub');
-
-                        if (thisItemParentSiblingsWithDrop.length === 0) {
-                            thisItemParent.find('.sub-menu').slideUp(400, 'easeInOutQuad', function () {
-                                submenu.slideDown(250, 'easeInOutQuad');
-                            });
-                        } else {
-                            thisItemParent.siblings().removeClass('is-open-sub').find('.sub-menu').slideUp(250, 'easeInOutQuad', function () {
-                                submenu.slideDown(250, 'easeInOutQuad');
-                            });
-                        }
-                    }
-                }
-
-                e.preventDefault();
+        var initIsotope = function () {
+            var iso = new Isotope($box[0], {
+                itemSelector: '.event_outer',
+                layoutMode: 'masonry',
+                filter: '.escolas'
             });
-        });
+
+            if ($filter.length) {
+                $filter.on('click', 'a', function (e) {
+                    e.preventDefault();
+                    iso.arrange({ filter: $(this).data('filter') });
+                    $filter.find('.is_active').removeClass('is_active');
+                    $(this).addClass('is_active');
+                });
+            }
+        };
+
+        if (typeof $box.imagesLoaded === 'function') {
+            $box.imagesLoaded(initIsotope);
+        } else {
+            initIsotope();
+        }
+    });
+
+    // =========================================================================
+    // 3. FUNDO AZUL DO MENU AO ROLAR
+    // =========================================================================
+    $(window).on('scroll.landingScroll', function () {
+        $("header").toggleClass("background-header", getScrollTop() >= 50);
+    });
+
+    // =========================================================================
+    // 4. CARROSSÉIS
+    // =========================================================================
+    $('.owl-banner').owlCarousel({
+        center: true, items: 1, loop: true, nav: false, autoplay: true, margin: 30
+    });
+
+    $('.owl-testimonials').owlCarousel({
+        center: true, items: 1, loop: true, nav: true, margin: 30,
+        navText: [
+            '<i class="fa fa-angle-left" aria-hidden="true"></i>',
+            '<i class="fa fa-angle-right" aria-hidden="true"></i>'
+        ]
+    });
+
+    // =========================================================================
+    // 5. MENU HAMBÚRGUER MOBILE
+    // =========================================================================
+    $(".menu-trigger").on('click', function () {
+        $(this).toggleClass('active');
+        $('.header-area .nav').slideToggle(200);
+    });
+
+    // =========================================================================
+    // 6. SCROLL SUAVE — captura qualquer link âncora da página
+    //
+    // Usa delegação em $(document) para funcionar com links do menu,
+    // botões do banner ("Conheça a Solução") e qualquer outro CTA.
+    // =========================================================================
+    var animating = false; // trava: impede que o onScroll interfira durante a animação
+
+    $(document).on('click.landingNav', 'a[href^="#"]', function (e) {
+        var href = $(this).attr('href');
+
+        // Ignora links sem destino real (href="#", href="#!", etc.)
+        if (!href || href === '#' || !/^#[A-Za-z][\w-]*$/.test(href)) { return; }
+
+        var $target = $(href);
+        if (!$target.length) { return; }
+
+        e.preventDefault();
+
+        setActiveLink(href);
+
+        if ($(window).width() <= 1024) {
+            $('.menu-trigger').removeClass('active');
+            $('.header-area .nav').slideUp(200);
+        }
+
+        scrollToSection($target[0]);
+    });
+
+    // =========================================================================
+    // 7. RASTREADOR DE SCROLL (onScroll)
+    //
+    // Percorre o SECTIONS do fim para o início.
+    // A primeira seção cujo topo já passou pelo limiar de detecção é a ativa.
+    // Isso garante que apenas UMA seção seja ativa por vez, mesmo quando
+    // #propostas (div filho) e .services (div pai) estão sobrepostos.
+    // =========================================================================
+    function onScroll() {
+        if (animating) { return; } // não interfere durante animações
+
+        var scrollTop = getScrollTop();
+        var threshold = scrollTop + HEADER_H + 5;
+        var activeHref = null;
+
+        for (var i = SECTIONS.length - 1; i >= 0; i--) {
+            var $section = $(SECTIONS[i].trackTarget);
+            if (!$section.length) { continue; }
+
+            if (getElementTop($section[0]) <= threshold) {
+                activeHref = SECTIONS[i].menuHref;
+                break;
+            }
+        }
+
+        if (activeHref) {
+            setActiveLink(activeHref);
+        }
     }
+
+    // Atualiza a classe .active no menu sem disparar eventos de clique
+    function setActiveLink(href) {
+        $('.scroll-to-section a').removeClass('active');
+        $('.scroll-to-section a[href="' + href + '"]').addClass('active');
+    }
+
+    $(window).on('scroll.landingScroll', onScroll);
+    onScroll();
+
+    // =========================================================================
+    // 8. PARALLAX DE COBERTURA
+    // =========================================================================
+    $(window).on('load', function () {
+        if ($('.cover').length) {
+            $('.cover').parallax({
+                imageSrc: $('.cover').data('image'),
+                zIndex: '1'
+            });
+        }
+    });
 
 })(window.jQuery);

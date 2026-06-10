@@ -1750,570 +1750,472 @@ footer::before {
 }
 
 /* ==========================================================
-   1. ESTILO DA IMAGEM DA LOGO (Branca em todos os estados)
-   ========================================================== */
-.header-area .main-nav .logo img,
-.background-header .main-nav .logo img {
-    height: 38px !important;
-    width: auto !important;
-    display: block !important;
-    filter: brightness(0) invert(1) !important; /* Força a cor branca SEMPRE */
-    margin-right: 20px !important;
-    padding-right: 20px !important;
-    border-right: 1px solid rgba(255, 255, 255, 0.3) !important;
-}
-
-/* ==========================================================
-   2. BLINDAGEM DO MENU E LOGO (APENAS PARA COMPUTADOR)
-   ========================================================== */
-@media (min-width: 993px) {
-    /* Trava a logo no centro vertical */
-    .header-area .main-nav .logo,
-    .background-header .main-nav .logo {
-        display: flex !important;
-        align-items: center !important;
-        margin-top: 0 !important; 
-        height: 80px !important;
-    }
-
-    /* Alinha o menu à esquerda e os botões à direita */
-    .header-area .main-nav ul.nav {
-        display: flex !important;
-        justify-content: flex-start !important; 
-        margin-left: 40px !important; 
-    }
-
-    .btn-push-right {
-        margin-left: auto !important; 
-    }
-
-    /* Centraliza os botões na barra */
-    .header-area .main-nav .nav li.btn-nav {
-        display: flex;
-        align-items: center;
-        padding-left: 5px;
-        padding-right: 5px;
-    }
-}
-
-/* ==========================================================
-   3. ESTILOS DOS BOTÕES DE ACESSO
-   ========================================================== */
-.header-area .main-nav .nav li.btn-nav a {
-    height: 40px !important;
-    line-height: 40px !important;
-    padding: 0 24px !important;
-    border-radius: 20px !important;
-    font-weight: 500 !important;
-    font-size: 14px !important;
-    letter-spacing: 0.5px;
-    transition: all 0.3s ease;
-}
-
-.header-area .main-nav .nav li.btn-nav a.btn-login {
-    background-color: transparent !important;
-    border: 1px solid rgba(255, 255, 255, 0.6) !important;
-    color: #fff !important;
-}
-.header-area .main-nav .nav li.btn-nav a.btn-login:hover {
-    background-color: rgba(255, 255, 255, 0.1) !important;
-    border-color: #fff !important;
-}
-
-.header-area .main-nav .nav li.btn-nav a.btn-acessar {
-    background-color: #29b5e8 !important; 
-    color: #fff !important;
-    border: none !important;
-}
-.header-area .main-nav .nav li.btn-nav a.btn-acessar:hover {
-    background-color: #fff !important;
-    color: #203a70 !important;
-}
-/* ==========================================================
-   4. ORGANIZAÇÃO PREMIUM DO MENU RESPONSIVO (CELULAR)
-   ========================================================== */
-@media (max-width: 992px) {
-    /* Desgruda a Logo do teto e tira a linha divisória (fica mais limpo) */
-    .header-area .main-nav .logo,
-    .background-header .main-nav .logo {
-        margin-top: 20px !important;
-        display: inline-block !important;
-    }
-    .header-area .main-nav .logo img,
-    .background-header .main-nav .logo img {
-        border-right: none !important; 
-    }
-    
-    /* A caixa do dropdown (menu aberto) com aspecto de "Card" moderno */
-    .header-area .main-nav .nav,
-    .background-header .main-nav .nav {
-        background-color: #ffffff !important; /* Fundo branco e limpo */
-        border-radius: 15px !important;
-        padding: 15px 20px 25px 20px !important;
-        box-shadow: 0px 10px 25px rgba(0,0,0,0.15) !important;
-        margin-top: 80px !important;
-    }
-
-    /* Limpa a sujeira do template antigo nos itens da lista */
-    .header-area .main-nav .nav li,
-    .background-header .main-nav .nav li {
-        background: transparent !important;
-        border-top: none !important;
-        border-bottom: 1px solid #f0f0f0 !important; /* Linha sutil separando os links */
-        height: auto !important;
-    }
-
-    /* Estilo dos links dentro do menu mobile */
-    .header-area .main-nav .nav li a,
-    .background-header .main-nav .nav li a {
-        color: #203a70 !important; /* Texto escuro para dar contraste com o fundo branco */
-        font-weight: 500 !important;
-        height: 45px !important;
-        line-height: 45px !important;
-        border-radius: 10px !important;
-    }
-    .header-area .main-nav .nav li a:hover,
-    .header-area .main-nav .nav li a.active {
-        background-color: #ebf5fb !important;
-        color: #29b5e8 !important;
-    }
-
-    /* Organização dos Botões de Acesso (Largura Total no Celular) */
-    .header-area .main-nav .nav li.btn-nav,
-    .background-header .main-nav .nav li.btn-nav {
-        border-bottom: none !important;
-        padding: 0 !important;
-        margin-top: 15px !important;
-    }
-    
-    .header-area .main-nav .nav li.btn-nav a {
-        width: 100% !important; /* O botão ocupa a tela toda de ponta a ponta */
-        text-align: center !important;
-    }
-
-    /* O botão "Fazer Login" antes era branco vazado. Como o fundo do menu agora é branco, ele precisa ser escuro */
-    .header-area .main-nav .nav li.btn-nav a.btn-login {
-        border: 1px solid #203a70 !important;
-        color: #203a70 !important;
-    }
-    .header-area .main-nav .nav li.btn-nav a.btn-login:hover {
-        background-color: #203a70 !important;
-        color: #fff !important;
-    }
-}
-
-/* ==========================================================
-   VISUAL LIMPO: IMAGEM RETANGULAR SEM A BOLINHA AZUL
-   ========================================================== */
-
-/* 1. Remove a bolinha azul e centraliza o espaço da imagem no topo */
-.services .service-item .icon {
-    background-color: transparent !important; /* Apaga a cor azul */
-    border-radius: 0 !important; /* Tira o formato redondo */
-    width: 100% !important; /* Ocupa a largura total do card */
-    height: auto !important;
-    position: absolute !important;
-    top: -60px !important; /* Puxa a imagem pra cima do card */
-    right: 0 !important;
-    left: 0 !important; /* right 0 e left 0 garantem a centralização absoluta */
-    display: flex !important;
-    justify-content: center !important; 
-}
-
-/* 2. Ajusta a sua imagem 300x160 para ficar perfeita solta no card */
-.services .service-item .icon img {
-    max-width: 220px !important; /* Define uma largura excelente para a imagem retangular */
-    width: 100% !important;
-    height: auto !important;
-    object-fit: contain !important; 
-    margin-top: 0 !important;
-    border-radius: 10px; /* Dá uma leve arredondada nas quinas do print pra ficar suave */
-    box-shadow: 0px 10px 20px rgba(0,0,0,0.08); /* Adiciona uma sombrinha elegante na imagem */
-}
-
-/* 3. Conserta o card (O template empurrava ele pra esquerda por causa da bolinha) */
-.services .service-item .main-content {
-    margin-right: 0 !important; /* Remove o buraco que ficava na direita */
-    padding-top: 100px !important; /* Dá espaço pro texto não bater na imagem */
-    text-align: center !important; /* Centraliza o texto para combinar com a imagem no meio */
-}
-
-/* 4. Ajuste da animação de passar o mouse */
-.services .service-item:hover .icon img {
-    margin-top: 0 !important;
-    transform: translateY(-8px);
-}
-
-/* ==========================================================
-   CARDS DOS PILARES COM ALTURA EXATAMENTE IGUAL
-   ========================================================== */
-/* Transforma o card inteiro numa caixa flexível */
-.services .service-item {
-    display: flex !important;
-    flex-direction: column !important;
-    height: 100% !important; /* Garante que ocupe todo o espaço da coluna */
-}
-
-/* Força a caixa azul clara a esticar o fundo até alinhar com a maior */
-.services .service-item .main-content {
-    display: flex !important;
-    flex-direction: column !important;
-    flex-grow: 1 !important; /* Estica o fundo azul claro preenchendo o vazio */
-    justify-content: flex-start !important; 
-}
-
-/* ==========================================================
-   5. CORREÇÃO DA SOBREPOSIÇÃO DAS FOTOS DA EQUIPE NO CELULAR
-   ========================================================== */
-@media (max-width: 992px) {
-    /* Adiciona espaço no TOPO de cada card para a foto caber sem bater no card de cima */
-    .team .col-md-6, 
-    .team .col-lg-4 {
-        margin-top: 110px !important;
-        margin-bottom: 0 !important; 
-    }
-
-    /* Remove o distanciamento gigante entre as antigas "linhas" que causava buracos no mobile */
-    .team .row + .row {
-        margin-top: 0 !important;
-        padding-top: 0 !important;
-    }
-
-    /* Reduz a margem inferior do card que vinha enorme no template antigo */
-    .team-member {
-        margin-bottom: 20px !important; 
-    }
-}
-
-/* 
----------------------------------------------
-Responsive Style
---------------------------------------------- 
-*/
-
-body {
-  overflow-x: hidden;
-}
-
-@media (max-width: 767px) {
-  .header-area {
-    top: 0px;
-  }
-  .header-area .main-nav .logo h1 {
-    border-right: none;
-  }
-  .main-banner .item {
-    padding: 80px 30px 120px 30px !important;
-  }
-  .main-banner .owl-nav {
-    left: 30px !important;
-  }
-  .event_filter  {
-    padding: 15px 20px;
-  }
-  .event_filter li {
-    display: inline-block;
-    margin: 0px 10px;
-  }
-}
-
-@media (max-width: 992px) {
-  .header-area .main-nav #search input,
-  .header-area .main-nav #search i {
-    display: none;
-  }
-  .header-area .main-nav .logo h1 {
-    font-size: 34px;
-  }
-  .header-area .main-nav .logo {
-    border-right: none;
-  }
-  .main-banner {
-    padding-top: 100px;
-  }
-  .main-banner .item {
-    padding: 100px 60px 140px 60px;
-    margin-left: 0px;
-    text-align: center;
-  }
-  .main-banner .item h2,
-  .main-banner .item p {
-    width: 100%;
-  }
-  .main-banner .item h2 {
-    font-size: 36px;
-    line-height: 50px;
-  }
-  .main-banner .item .buttons {
-    display: inline-block;
-    text-align: center;
-  }
-  .main-banner .item .buttons .main-button {
-    margin-right: 0px;
-    margin-bottom: 30px;
-  }
-  .main-banner .owl-nav {
-    left: 50% !important;
-    transform: translateX(-60px) !important;
-    bottom: 60px;
-  }
-  .main-banner .owl-nav .owl-prev i {
-    bottom: 0px;
-  }
-  .main-banner .owl-nav .owl-next i {
-    bottom: 0px;
-    position: absolute;
-    left: 65px;
-  }
-  .services {
-    margin-top: 80px;
-  }
-  .about-us {
-    margin-top: 100px;
-  }
-  .accordion {
-    padding: 40px 25px 10px 25px;
-  }
-  .services .service-item .icon {
-    width: 170px;
-    height: 170px;
-    line-height: 170px;
-  }
-  .about-us .section-heading {
-    margin-left: 0px;
-    margin-top: 120px;
-  }
-  .about-us::before,
-  .testimonials::before,
-  .contact-us::before {
-    display: none;
-  }
-  .about-us .section-heading p,
-  .testimonials .section-heading p,
-  .contact-us .section-heading p {
-    margin-top: 30px;
-  }
-  .about-us .section-heading .main-button {
-    margin-top: 30px;
-  }
-  .about-us .main-button a {
-    background-color: #203a70;
-    color: #fff;
-  }
-  .courses {
-    margin-top: 100px;
-  }
-  .event_filter ul li {
-    display: block;
-    margin: 12px 5px;
-  }
-  .fun-facts {
-    margin-top: 70px;
-  }
-  .fun-facts::before {
-    width: 95%;
-  }
-  .team {
-    margin-top: 160px;
-  }
-  .team-member {
-    margin-bottom: 140px;
-  }
-  .testimonials {
-    margin-top: -50px;
-    padding: 0px;
-  }
-  .testimonials .section-heading {
-    margin-left: 0px;
-    margin-top: 40px;
-  }
-  .testimonials .item {
-    padding: 40px 40px 60px 40px;
-  }
-  .testimonials .item h4 {
-    font-size: 17px;
-  }
-  .testimonials .item img {
-    margin-right: 15px;
-  }
-  .testimonials .owl-nav {
-    display: none;
-  }
-  .events {
-    margin-top: 80px;
-  }
-  .events .item {
-    margin-bottom: 66px;
-  }
-  .events .item .image img {
-    position: relative;
-    max-width: 100%;
-  }
-  .events .item ul {
-    margin-top: -40px;
-  }
-  .events .item ul li:first-child {
-    width: 100% !important;
-    margin-bottom: 30px;
-    padding-bottom: 30px;
-    border-bottom: 1px solid #ddd;
-  }
-  .events .item ul li:nth-child(2) {
-    width: 40% !important;
-  }
-  .events .item ul li {
-    display: inline-block;
-    width: 28% !important;
-  }
-  .events .item ul li:last-child {
-    text-align: right;
-  }
-  .events .item a {
-    bottom: 150px;
-    top: auto;
-  }
-  .events .item ul li h6 {
-    font-size: 14px;
-  }
-  .contact-us {
-    padding-top: 20px;
-  }
-  .contact-us .section-heading {
-    margin-right: 0px;
-  }
-  .contact-us .special-offer {
-    background-color: #ebf5fb;
-    margin-bottom: 60px;
-    padding: 34px 30px 34px 100px;
-    width: 100%;
-  }
-  .contact-us .special-offer h4 {
-    font-size: 17px;
-  }
-  .contact-us .special-offer a {
-    width: 40px;
-    height: 40px;
-    line-height: 40px;
-    top: 15px;
-    right: 15px;
-  }
-  .contact-us .contact-us-content {
-    padding: 30px;
-  }
-  footer {
-    margin-top: 30px;
-  }
-}
-
-@media (max-width: 1200px) {
-  .header-area .main-nav #search input {
-    width: 200px;
-  }
-  .header-area .main-nav .nav li.has-sub:after {
-    right: 15px;
-  }
-  .fun-facts:before {
-    width: 95%;
-  }
-}
-
-/* Corrige o alinhamento e as margens herdadas do template original em ecrãs pequenos */
-@media (max-width: 992px) {
-  .events .item .contact-icon-box {
-    margin-bottom: 25px;
-  }
-  .events .item ul {
-    margin-top: 0px !important;
-    text-align: center;
-  }
-  .events .item ul li {
-    width: 100% !important;
-    margin-bottom: 15px;
-    padding-bottom: 10px;
-    border-bottom: 1px dashed #ddd;
-  }
-  .events .item ul li:last-child {
-    border-bottom: none;
-    text-align: center !important;
-  }
-}
-
-/* ==========================================================
-   CORREÇÃO DEFINITIVA DO DEGRAU NO MENU FIXO (FUNDO AZUL)
-   ========================================================== */
-@media (min-width: 993px) {
-    /* 1. Anula os 20px do template original que causavam o desalinhamento */
-    .background-header .main-nav .nav {
-        margin-top: 0 !important;
-        height: 80px !important; /* Trava na mesma altura da barra */
-        align-items: center !important; /* Centraliza a lista inteira */
-    }
-
-    /* 2. Garante que a barra toda alinhe seus filhos (Logo + Menu) pelo centro */
-    .header-area .main-nav,
-    .background-header .main-nav {
-        display: flex !important;
-        align-items: center !important;
-    }
-
-    /* 3. Remove as alturas fixas e gigantes dos links no template original */
-    .header-area .main-nav .nav li,
-    .background-header .main-nav .nav li {
-        height: auto !important;
-        line-height: normal !important;
-        display: flex !important;
-        align-items: center !important;
-    }
-
-    /* 4. Ajusta o "fundo" do link quando passa o mouse, deixando mais elegante */
-    .header-area .main-nav .nav li a,
-    .background-header .main-nav .nav li a {
-        height: auto !important;
-        line-height: normal !important;
-        padding: 8px 20px !important;
-    }
-
-    /* 5. Protege as proporções e o design redondo dos botões */
-    .header-area .main-nav .nav li.btn-nav a {
-        height: 40px !important;
-        line-height: 40px !important;
-        padding: 0 24px !important;
-    }
-}
-
-/* ==========================================================
    HOVER DO BOTÃO "CONHEÇA A SOLUÇÃO" (BANNER)
    ========================================================== */
-.main-banner .item .buttons .main-button a {
-    transition: all 0.3s ease !important; /* Garante que a troca de cor seja suave */
-}
-
+.main-banner .item .buttons .main-button a { transition: all 0.3s ease !important; }
 .main-banner .item .buttons .main-button a:hover {
-    background-color: #29b5e8 !important; /* Fica azul no hover */
-    color: #fff !important; /* O texto fica branco */
-    transform: translateY(-3px); /* Dá um leve pulinho charmoso para cima */
-    box-shadow: 0px 5px 15px rgba(41, 181, 232, 0.4); /* Cria uma sombra azul brilhante */
+    background-color: #29b5e8 !important; color: #fff !important;
+    transform: translateY(-3px); box-shadow: 0px 5px 15px rgba(41, 181, 232, 0.4);
 }
 
 /* ==========================================================
    CENTRALIZAÇÃO DO CARROSSEL (BANNER PRINCIPAL)
    ========================================================== */
+.main-banner .item { margin-left: 0 !important; text-align: center !important; }
+.main-banner .item h2, .main-banner .item p { margin-left: auto !important; margin-right: auto !important; }
+.main-banner .item .buttons { justify-content: center !important; margin-top: 40px !important; }
 
-/* 1. Remove o empurrão invisível para a direita e centraliza o texto geral */
-.main-banner .item {
-    margin-left: 0 !important; 
-    text-align: center !important; 
+/* ==========================================================================
+   1. CABEÇALHO SEMPRE FIXO (ADEUS STICKY E PISCA-PISCA)
+   ========================================================================== */
+/* Remove a animação e trava a barra sempre na mesma posição e cor */
+.header-area,
+.background-header,
+.header-area.header-sticky {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 80px !important;
+    background-color: #203a70 !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15) !important;
+    z-index: 10000 !important;
+    transition: none !important; /* Mata o pulo do scroll */
+    margin-top: 0 !important;
 }
 
-/* 2. Como os textos não ocupam 100% da tela, o "margin: 0 auto" força eles pro meio */
-.main-banner .item h2,
-.main-banner .item p {
-    margin-left: auto !important;
-    margin-right: auto !important;
+body { padding-top: 80px !important; }
+
+/* Logo branca e alinhada */
+.header-area .main-nav .logo img,
+.background-header .main-nav .logo img {
+    height: 38px !important; width: auto !important; display: block !important;
+    filter: brightness(0) invert(1) !important;
+    margin-top: 20px !important; 
+    padding-right: 20px !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.3) !important;
 }
 
-/* 3. Centraliza a div que guarda o botão */
-.main-banner .item .buttons {
+/* ==========================================================================
+   2. DESKTOP & PROTEÇÃO DE ZOOM (Acima de 1024px)
+   ========================================================================== */
+@media (min-width: 1025px) {
+    .header-area .main-nav .logo img,
+    .background-header .main-nav .logo img { margin-top: 0 !important; } /* Ajuste fino para flexbox */
+
+    .header-area .main-nav {
+        display: flex !important;
+        align-items: center !important;
+        height: 80px !important;
+    }
+    
+    .header-area .main-nav .logo {
+        display: flex !important; align-items: center !important; margin: 0 !important;
+    }
+
+    /* Força os links em uma única linha horizontal */
+    .header-area .main-nav .nav {
+        display: flex !important;
+        flex-wrap: nowrap !important; /* PROÍBE a quebra de linha no zoom */
+        align-items: center !important;
+        justify-content: flex-end !important;
+        height: 80px !important; margin: 0 0 0 auto !important;
+        background: transparent !important; position: static !important; width: auto !important;
+    }
+    
+    /* Trava de segurança para botões e links não esmagarem */
+    .header-area .main-nav .nav li {
+        margin: 0 2px !important; border: none !important; padding: 0 !important;
+        white-space: nowrap !important; /* Trava o texto */
+        flex-shrink: 0 !important; /* Trava as caixas */
+    }
+    
+    .header-area .main-nav .nav li a {
+        padding: 0 10px !important; height: 40px !important; line-height: 40px !important; font-size: 14px !important; color: #fff !important;
+    }
+
+    /* Estilo Exclusivo dos Botões no PC */
+    .header-area .main-nav .nav li.btn-nav { margin-left: 5px !important; }
+    .header-area .main-nav .nav li.btn-nav a { padding: 0 20px !important; border-radius: 20px !important; }
+    .header-area .main-nav .nav li.btn-nav a.btn-login { border: 1px solid rgba(255,255,255,0.6) !important; background: transparent !important; color: #fff !important; }
+    .header-area .main-nav .nav li.btn-nav a.btn-login:hover { background: rgba(255,255,255,0.1) !important; border-color: #fff !important; }
+    .header-area .main-nav .nav li.btn-nav a.btn-acessar { background-color: #29b5e8 !important; border: none !important; color: #fff !important; }
+    .header-area .main-nav .nav li.btn-nav a.btn-acessar:hover { background-color: #fff !important; color: #203a70 !important; }
+}
+
+/* Reduz levemente o padding se a tela ficar apertada por causa de Zoom Extremo */
+@media (min-width: 1025px) and (max-width: 1250px) {
+    .header-area .main-nav .nav li a { padding: 0 6px !important; font-size: 13px !important; }
+    .header-area .main-nav .nav li.btn-nav a { padding: 0 12px !important; }
+}
+
+/* ==========================================================================
+   3. IPAD E MOBILE (Abaixo de 1024px) - Hambúrguer limpo
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .header-area .main-nav .logo img,
+    .background-header .main-nav .logo img { border-right: none !important; }
+
+    /* Hambúrguer */
+    .header-area .main-nav .menu-trigger {
+        display: block !important; position: absolute !important;
+        top: 20px !important; right: 20px !important;
+    }
+
+    /* Menu Branco (Dropdown) */
+    .header-area .main-nav .nav {
+        display: none; /* jQuery (custom.js) controla a abertura no clique */
+        position: absolute !important; top: 80px !important; left: 0 !important; right: 0 !important; width: 100% !important;
+        background-color: #ffffff !important; margin: 0 !important; padding: 15px 20px 25px 20px !important;
+        border-radius: 0 0 15px 15px !important; box-shadow: 0px 10px 25px rgba(0,0,0,0.15) !important;
+        max-height: calc(100vh - 80px) !important; overflow-y: auto !important;
+        flex-direction: column !important; /* Garante que os links fiquem em coluna */
+    }
+
+    /* Links do Dropdown */
+    .header-area .main-nav .nav li { width: 100% !important; background: transparent !important; border-top: none !important; border-bottom: 1px solid #f0f0f0 !important; height: auto !important; text-align: center !important; }
+    .header-area .main-nav .nav li a { color: #203a70 !important; font-weight: 500 !important; height: 45px !important; line-height: 45px !important; padding: 0 !important; border-radius: 10px !important; }
+    .header-area .main-nav .nav li a:hover, .header-area .main-nav .nav li a.active { background-color: #ebf5fb !important; color: #29b5e8 !important; }
+
+    /* Botões do Dropdown */
+    .header-area .main-nav .nav li.btn-nav { border-bottom: none !important; margin-top: 10px !important; }
+    .header-area .main-nav .nav li.btn-nav a { display: flex !important; justify-content: center !important; align-items: center !important; width: 100% !important; height: 45px !important; line-height: normal !important; border-radius: 25px !important; }
+    .header-area .main-nav .nav li.btn-nav a.btn-login { border: 1px solid #203a70 !important; color: #203a70 !important; }
+}
+
+
+/* ==========================================================================
+   FIX DEFINITIVO: REMOVER PULO DA ROLAGEM, ALINHAR LOGO E PROTEGER ZOOM
+   ========================================================================== */
+
+/* 1. UNIFICA A BARRA (Mata a diferença entre estar no topo e rolar a página) */
+.header-area,
+.background-header,
+.header-area.header-sticky {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 80px !important;
+    background-color: #203a70 !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15) !important;
+    border-radius: 0 !important; /* Tira cantos arredondados bizarros ao rolar */
+    transition: none !important; /* Mata o pulo */
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 1000 !important;
+}
+
+body { padding-top: 80px !important; overflow-x: hidden !important; }
+.main-banner { padding-top: 80px !important; margin-top: 0 !important; }
+
+/* 2. ZERA AS MARGENS INJETADAS PELO TEMPLATE AO ROLAR (Conserta a Logo) */
+.background-header .main-nav .logo,
+.background-header .main-nav .nav,
+.header-area .main-nav .logo,
+.header-area .main-nav .nav {
+    margin-top: 0 !important;
+}
+
+/* 3. ALINHAMENTO VERTICAL DA LOGO E DO HAMBÚRGUER */
+.header-area .main-nav .logo {
+    height: 80px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+.header-area .main-nav .logo img {
+    margin: 0 !important;
+    padding-right: 20px !important;
+    border-right: 1px solid rgba(255,255,255,0.3) !important;
+}
+
+/* Trava o hambúrguer exatamente no meio (mobile) mesmo rolando */
+.header-area .main-nav .menu-trigger,
+.background-header .main-nav .menu-trigger {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    margin-top: 0 !important;
+}
+
+/* ==========================================================================
+   DESKTOP E ZOOM (Acima de 1024px)
+   ========================================================================== */
+@media (min-width: 1025px) {
+    /* Esconde o hambúrguer */
+    .header-area .main-nav .menu-trigger,
+    .background-header .main-nav .menu-trigger {
+        display: none !important;
+    }
+    
+    /* Trava o menu numa linha só (Proteção contra Zoom de 133%+) */
+    .header-area .main-nav .nav,
+    .background-header .main-nav .nav {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        height: 80px !important;
+        background: transparent !important;
+        position: static !important;
+        box-shadow: none !important;
+    }
+
+    .header-area .main-nav .nav li { height: auto !important; line-height: normal !important; margin: 0 2px !important; border: none !important; flex-shrink: 0 !important; }
+    .header-area .main-nav .nav li a { height: auto !important; line-height: normal !important; padding: 10px !important; white-space: nowrap !important; font-size: 14px !important; }
+    
+    /* Botões */
+    .header-area .main-nav .nav li.btn-nav a { padding: 10px 20px !important; border-radius: 20px !important; }
+}
+
+/* ==========================================================================
+   IPAD E MOBILE (Abaixo de 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    /* Desativa as bordas da logo no celular/tablet */
+    .header-area .main-nav .logo img { border-right: none !important; }
+
+    /* Força o Menu Dropdown Branco */
+    .header-area .main-nav .nav,
+    .background-header .main-nav .nav {
+        position: absolute !important;
+        top: 80px !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        background-color: #fff !important;
+        padding: 15px 20px 25px 20px !important;
+        border-radius: 0 0 15px 15px !important;
+        box-shadow: 0 15px 25px rgba(0,0,0,0.15) !important;
+        display: none; /* O jQuery cuidará do show/hide */
+        flex-direction: column !important;
+        max-height: calc(100vh - 80px) !important;
+        overflow-y: auto !important;
+    }
+
+    /* Ajuste dos Links no Dropdown */
+    .header-area .main-nav .nav li { height: auto !important; line-height: normal !important; border-bottom: 1px solid #eee !important; width: 100% !important; }
+    .header-area .main-nav .nav li a { height: 45px !important; line-height: 45px !important; display: block !important; text-align: center !important; }
+    
+    /* Ajuste dos Botões no Dropdown */
+    .header-area .main-nav .nav li.btn-nav { border: none !important; margin-top: 10px !important; }
+    .header-area .main-nav .nav li.btn-nav a { display: flex !important; justify-content: center !important; align-items: center !important; height: 50px !important; border-radius: 25px !important; padding: 0 !important; }
+}
+
+/* ==========================================================================
+   RESTAURAR VISUAL LIMPO: IMAGENS RETANGULARES SEM A BOLINHA AZUL
+   ========================================================================== */
+
+/* 1. Remove a bolinha azul e centraliza o container no topo do card */
+.services .service-item .icon {
+    background-color: transparent !important; /* Apaga a cor azul de fundo */
+    border-radius: 0 !important; /* Tira o formato redondo */
+    width: 100% !important; /* Ocupa a largura total para podermos centralizar */
+    height: auto !important;
+    position: absolute !important;
+    top: -60px !important; /* Puxa a imagem para cima do card */
+    left: 0 !important;
+    right: 0 !important;
+    display: flex !important;
+    justify-content: center !important; 
+    line-height: normal !important;
+}
+
+/* 2. Formata a sua imagem retangular para ficar solta com uma sombra elegante */
+.services .service-item .icon img {
+    max-width: 220px !important; /* Largura ideal para não vazar do card */
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important; 
+    border-radius: 10px !important; /* Bordas levemente arredondadas */
+    box-shadow: 0px 10px 20px rgba(0,0,0,0.1) !important; /* Sombrinha suave */
+    margin: 0 !important;
+}
+
+/* 3. Centraliza o texto do card (O template empurrava pra esquerda por causa da bolinha) */
+.services .service-item .main-content {
+    margin-right: 0 !important; /* Remove o buraco na direita */
+    padding-top: 100px !important; /* Dá espaço pro texto não bater na imagem */
+    text-align: center !important; /* Centraliza tudo */
+}
+
+/* 4. Corrige o pulo ao passar o mouse */
+.services .service-item:hover .icon img {
+    transform: translateY(-8px) !important; /* Dá uma flutuada suave pra cima */
+    margin-top: 0 !important;
+}
+
+/* ==========================================================================
+   CORREÇÃO DO VAZAMENTO HORIZONTAL NO MOBILE (S10, S25, etc.)
+   ========================================================================== */
+
+/* 1. Trava absoluta na página para matar a rolagem lateral e a faixa branca */
+html, body {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+}
+
+@media (max-width: 992px) {
+    /* 2. Remove o 100vw problemático que estourava a largura do menu */
+    .header-area .main-nav .nav,
+    .header-area.header-sticky .main-nav .nav,
+    .background-header .main-nav .nav {
+        width: 100% !important; /* Substitui o 100vw por 100% (respeita os limites) */
+        box-sizing: border-box !important; /* Impede que o padding alargue o menu */
+        left: 0 !important;
+        right: auto !important; /* Desfaz o conflito de puxar para os dois lados ao mesmo tempo */
+    }
+
+    /* 3. Anula as margens negativas do Bootstrap dentro do Cabeçalho */
+    .header-area .row,
+    .background-header .row {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        width: 100% !important;
+    }
+    
+    .header-area .col-12,
+    .background-header .col-12 {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    /* 4. Traz o botão hambúrguer um pouco para dentro para não raspar na borda */
+    .header-area .main-nav .menu-trigger,
+    .background-header .main-nav .menu-trigger {
+        right: 20px !important;
+    }
+}
+
+/* ==========================================================================
+   CORREÇÕES FINAIS: BANNER MOBILE E SOBREPOSIÇÃO DA EQUIPE
+   ========================================================================== */
+
+@media (max-width: 992px) {
+    /* 1. BANNER: Resolve o texto esmagado dando espaço lateral no S10/S25 */
+    .main-banner .item {
+        padding: 130px 20px 80px 20px !important; /* Reduzimos as laterais para 20px (o texto respira) */
+    }
+    .main-banner .item h2 {
+        font-size: 30px !important; /* Tamanho confortável para celular */
+        line-height: 1.4 !important;
+        word-wrap: break-word !important; /* Impede que palavras gigantes rasguem a tela */
+    }
+
+    /* 2. BOTÃO DO BANNER: Blinda contra a quebra de linha ("Conheça a Solução") */
+    .main-banner .item .buttons .main-button a {
+        white-space: nowrap !important; /* PROÍBE O TEXTO DE CAIR PRA SEGUNDA LINHA */
+        height: auto !important; /* Libera a altura fixa que o template forçava */
+        line-height: normal !important;
+        padding: 14px 30px !important; /* Enche o fundo branco simetricamente */
+        display: inline-block !important;
+    }
+
+    /* 3. EQUIPE: Evita que o João Carlos pule em cima do Fábio Henrique (e vice-versa) */
+    .team .col-lg-4, 
+    .team .col-md-6 {
+        margin-top: 120px !important; /* Dá o recuo exato para a foto encaixar sem bater no teto */
+    }
+    .team .row + .row {
+        margin-top: 0 !important; /* Remove um buraco invisível absurdo deixado pelo template original */
+    }
+    .team-member {
+        margin-bottom: 20px !important; /* Um respiro suave embaixo de cada card */
+    }
+}
+
+/* ==========================================================================
+   CORREÇÃO DO FOOTER (RODAPÉ) GIGANTE NO MOBILE
+   ========================================================================== */
+@media (max-width: 992px) {
+    footer {
+        min-height: auto !important;
+        padding: 40px 20px !important; /* Cria um espaço interno proporcional */
+        border-radius: 40px 40px 0 0 !important; /* Suaviza a curva do topo para não ficar pontiagudo no celular */
+        margin-top: 80px !important; 
+    }
+    
+    footer p {
+        line-height: 1.6 !important; /* Mata o line-height de 150px que criava o buraco entre as palavras */
+        font-size: 14px !important;
+        margin: 0 !important;
+    }
+    
+    /* Remove os círculos decorativos de fundo que atrapalham a leitura no celular */
+    footer::before {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
+   CORREÇÃO DO MENU DE FILTROS (ESCOLAS/ALUNOS/EMPRESAS) NO MOBILE
+   ========================================================================== */
+@media (max-width: 992px) {
+    .event_filter {
+        display: flex !important;
+        flex-wrap: nowrap !important; /* Proíbe terminantemente a quebra de linha */
+        justify-content: center !important;
+        align-items: center !important;
+        padding: 10px 15px !important; /* Diminui o "estofamento" da pílula */
+        width: max-content !important;
+        max-width: 95% !important; /* Impede de encostar totalmente nas bordas do celular */
+        margin: 0 auto 50px auto !important; /* Centraliza a pílula na tela */
+    }
+    
+    .event_filter li {
+        margin: 0 6px !important; /* Reduz o espaço entre as palavras para caber no S25 */
+        display: block !important;
+    }
+    
+    .event_filter li a {
+        font-size: 13px !important; /* Fonte pouquíssima coisa menor para ajuste fino */
+        white-space: nowrap !important; /* Trava as palavras */
+        padding: 5px !important;
+    }
+}
+
+/* ==========================================================================
+   CORREÇÃO DA QUEBRA DE PALAVRAS NO TÍTULO DO BANNER (MOBILE)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .main-banner .item h2 {
+        font-size: 26px !important; /* Reduz um pouquinho para palavras longas caberem */
+        line-height: 1.4 !important;
+        word-break: keep-all !important; /* Proíbe cortar a palavra no meio (ex: Organizaç-ão) */
+        overflow-wrap: normal !important;
+    }
+    
+    /* Um "fôlego" extra para celulares bem estreitos (como o S10/S25) */
+    .main-banner .item {
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+}
+
+/* ==========================================================================
+   LAYOUT EM PIRÂMIDE PARA OS CARDS DE PROPOSTAS (IPAD / TABLETS)
+   ========================================================================== */
+div#propostas.row {
     justify-content: center !important;
-    margin-top: 40px !important; /* Ajusta o respiro acima do botão */
+}
+
+/* ==========================================================================
+   INTEGRAÇÃO COM O REACT (Landing.jsx)
+   Restaura scroll nativo do documento; o theme.css fixa height:100% no #root.
+   ========================================================================== */
+body.landing-page,
+body.landing-page #root {
+    height: auto !important;
+    min-height: 100%;
+}
+
+#inicio,
+#propostas,
+#servicos,
+#equipe,
+#contatos,
+#faq {
+    scroll-margin-top: 80px;
 }
