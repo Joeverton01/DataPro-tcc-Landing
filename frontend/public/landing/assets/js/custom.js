@@ -43,12 +43,12 @@
     // chega exatamente onde clicou.
     // =========================================================================
     var SECTIONS = [
-        { menuHref: '#inicio',    trackTarget: '#inicio'    },
-        { menuHref: '#propostas', trackTarget: '.services'  }, // <-- âncora filha, rastreia a seção pai
-        { menuHref: '#servicos',  trackTarget: '#servicos'  },
-        { menuHref: '#equipe',    trackTarget: '#equipe'    },
-        { menuHref: '#contatos',  trackTarget: '#contatos'  },
-        { menuHref: '#faq',       trackTarget: '#faq'       }
+        { menuHref: '#inicio', trackTarget: '#inicio' },
+        { menuHref: '#propostas', trackTarget: '.services' }, // <-- âncora filha, rastreia a seção pai
+        { menuHref: '#servicos', trackTarget: '#servicos' },
+        { menuHref: '#equipe', trackTarget: '#equipe' },
+        { menuHref: '#contatos', trackTarget: '#contatos' },
+        { menuHref: '#faq', trackTarget: '#faq' }
     ];
 
     // =========================================================================
@@ -62,40 +62,46 @@
             }, 300);
         });
     });
-
     // =========================================================================
-    // 2. ISOTOPE — inicializa SÓ após todas as imagens estarem prontas
+    // 2. ISOTOPE — LÓGICA BLINDADA CONTRA O REACT (ESPERA RENDERIZAR)
     // =========================================================================
-    $(window).on('load', function () {
+    function iniciarIsotope() {
         var $box = $('.event_box');
         var $filter = $('.event_filter');
 
-        if (!$box.length) { return; }
-
-        var initIsotope = function () {
-            var iso = new Isotope($box[0], {
-                itemSelector: '.event_outer',
-                layoutMode: 'masonry',
-                filter: '.escolas'
-            });
-
-            if ($filter.length) {
-                $filter.on('click', 'a', function (e) {
-                    e.preventDefault();
-                    iso.arrange({ filter: $(this).data('filter') });
-                    $filter.find('.is_active').removeClass('is_active');
-                    $(this).addClass('is_active');
-                });
-            }
-        };
-
-        if (typeof $box.imagesLoaded === 'function') {
-            $box.imagesLoaded(initIsotope);
-        } else {
-            initIsotope();
+        // Se o React ainda NÃO colocou o HTML na tela, tenta de novo em 100ms
+        if (!$box.length || !$filter.length) {
+            setTimeout(iniciarIsotope, 100);
+            return;
         }
-    });
 
+        // Quando o HTML finalmente existir, criamos o motor do filtro
+        var iso = new Isotope($box[0], {
+            itemSelector: '.event_outer',
+            layoutMode: 'masonry',
+            filter: '.escolas'
+        });
+
+        // Ativa os cliques nos botões (Escola, Aluno, Empresa)
+        // Usamos delegação no documento para não perder o clique se o React re-renderizar
+        $(document).off('click.isoFilter').on('click.isoFilter', '.event_filter a', function (e) {
+            e.preventDefault();
+            iso.arrange({ filter: $(this).data('filter') });
+            $('.event_filter .is_active').removeClass('is_active');
+            $(this).addClass('is_active');
+        });
+
+        // Garante que as imagens não amassem os cards
+        var images = $box[0].querySelectorAll('img');
+        images.forEach(function (img) {
+            if (img.complete) { iso.layout(); }
+            else { img.addEventListener('load', function () { iso.layout(); }); }
+        });
+        setTimeout(function () { iso.layout(); }, 600);
+    }
+
+    // Dispara a função assim que o arquivo é lido, forçando a espera pelo React
+    iniciarIsotope();
     // =========================================================================
     // 3. FUNDO AZUL DO MENU AO ROLAR
     // =========================================================================
